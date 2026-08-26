@@ -1,0 +1,3045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chinmay Shastry L | Full-Stack AI Engineer & Data Analytics</title>
+    <meta name="description" content="Portfolio of Chinmay Shastry L - Full-Stack AI Engineer & Data Analytics building autonomous, data-driven systems at the intersection of ML, Data Science, and Blockchain.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,600;0,800;0,900;1,900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --bg: #09090b;
+            --surface-1: #111116;
+            --surface-2: #16161e;
+            --surface-3: #1f1f2a;
+            --surface-glass: rgba(22, 22, 30, 0.75);
+            --border: #22222f;
+            --border-light: #2e2e42;
+            --border-glow: rgba(255, 42, 59, 0.35);
+            --accent: #ff2a3b;
+            --accent-glow: rgba(255, 42, 59, 0.45);
+            --accent-soft: rgba(255, 42, 59, 0.12);
+            --cyan-accent: #00f0ff;
+            --amber-accent: #ffb703;
+            --emerald-accent: #10b981;
+            
+            --text-heading: #ffffff;
+            --text-body: #a1a1aa;
+            --text-muted: #71717a;
+            --text-ghost: rgba(255, 255, 255, 0.04);
+            
+            --f-display: 'Barlow', sans-serif;
+            --f-body: 'Inter', sans-serif;
+            --f-mono: 'JetBrains Mono', monospace;
+            
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 22px;
+            --radius-full: 9999px;
+            
+            --shadow-sm: 0 4px 12px rgba(0,0,0,0.5);
+            --shadow-glow: 0 0 35px rgba(255, 42, 59, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none; /* Custom cursor */
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg);
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-body);
+            font-family: var(--f-body);
+            font-weight: 300;
+            line-height: 1.7;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Ambient Background Glow */
+        .ambient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+            background: 
+                radial-gradient(circle at 85% 15%, rgba(255, 42, 59, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 15% 85%, rgba(0, 240, 255, 0.04) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(255, 183, 3, 0.02) 0%, transparent 60%);
+        }
+
+        /* Subtle Grid Overlay */
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        h1, h2, h3, h4, .font-display {
+            font-family: var(--f-display);
+            font-weight: 900;
+            text-transform: uppercase;
+            color: var(--text-heading);
+            letter-spacing: -0.02em;
+        }
+
+        a, button, input, textarea {
+            cursor: none;
+        }
+
+        /* Custom Cursor */
+        #cursor-dot {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.08s ease-out, background-color 0.2s ease;
+            box-shadow: 0 0 12px var(--accent);
+        }
+
+        #cursor-ring {
+            position: fixed;
+            width: 36px;
+            height: 36px;
+            border: 1.5px solid rgba(255, 42, 59, 0.4);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease, transform 0.15s ease-out;
+        }
+
+        body.hovered #cursor-ring {
+            width: 54px;
+            height: 54px;
+            border-color: var(--accent);
+            background-color: rgba(255, 42, 59, 0.08);
+        }
+
+        /* Navigation */
+        header {
+            position: fixed;
+            top: 24px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            z-index: 1000;
+            padding: 0 20px;
+        }
+
+        .nav-container {
+            background: var(--surface-glass);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-full);
+            padding: 8px 12px 8px 16px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .nav-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), #ff6b7a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--f-display);
+            font-weight: 900;
+            color: #fff;
+            font-size: 14px;
+            border: 2px solid var(--border-light);
+        }
+
+        .nav-name {
+            font-family: var(--f-display);
+            font-weight: 800;
+            color: #ffffff;
+            font-size: 15px;
+            letter-spacing: 0.04em;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 500;
+            transition: color 0.25s ease;
+            padding: 6px 4px;
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #ffffff;
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        .nav-cta {
+            background-color: var(--accent);
+            color: #ffffff !important;
+            padding: 8px 18px !important;
+            border-radius: var(--radius-full);
+            font-weight: 600 !important;
+            font-size: 13px !important;
+            transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+            box-shadow: 0 0 16px var(--accent-glow);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-cta:hover {
+            transform: scale(1.04);
+            box-shadow: 0 0 24px var(--accent);
+        }
+
+        /* Global Containers & Sections */
+        .section-wrap {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 120px 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-header {
+            margin-bottom: 60px;
+        }
+
+        .section-tag {
+            font-family: var(--f-mono);
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            background: var(--accent-soft);
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            border: 1px solid rgba(255, 42, 59, 0.25);
+        }
+
+        .section-title {
+            font-size: clamp(2.4rem, 5vw, 4.2rem);
+            line-height: 1.05;
+            margin-bottom: 16px;
+        }
+
+        .section-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            line-height: 1.7;
+        }
+
+        /* Hero Section */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 160px 40px 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden; /* Strictly clips portrait to hero section */
+            z-index: 1;
+        }
+
+        /* Hero Background Portrait Art - Full Screen Immersion */
+        .hero-bg-portrait-wrap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg-portrait {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 22%;
+            mix-blend-mode: lighten;
+            opacity: 0.44;
+            -webkit-mask-image: 
+                radial-gradient(ellipse 95% 85% at 50% 45%, black 40%, rgba(0, 0, 0, 0.45) 75%, transparent 100%),
+                linear-gradient(to top, transparent 0%, black 15%);
+            mask-image: 
+                radial-gradient(ellipse 95% 85% at 50% 45%, black 40%, rgba(0, 0, 0, 0.45) 70%, transparent 100%),
+                linear-gradient(to top, transparent 0%, black 15%);
+            -webkit-mask-composite: source-in;
+            mask-composite: intersect;
+            filter: contrast(1.15) brightness(1.08);
+            transform: scale(1.04);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 880px;
+            text-shadow: 0 4px 24px rgba(0, 0, 0, 0.7);
+        }
+
+        .hero-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: var(--emerald-accent);
+            font-family: var(--f-mono);
+            font-size: 13px;
+            font-weight: 500;
+            padding: 8px 18px;
+            border-radius: var(--radius-full);
+            width: fit-content;
+            margin-bottom: 28px;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--emerald-accent);
+            box-shadow: 0 0 10px var(--emerald-accent);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        .hero-title {
+            font-size: clamp(3.2rem, 7.5vw, 7.2rem);
+            line-height: 0.95;
+            margin-bottom: 24px;
+            letter-spacing: -0.03em;
+        }
+
+        .hero-title .highlight {
+            color: var(--accent);
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-role {
+            font-size: clamp(1.4rem, 2.8vw, 2.2rem);
+            color: #ffffff;
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-family: var(--f-body);
+            letter-spacing: -0.01em;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .role-badge {
+            font-family: var(--f-mono);
+            font-size: 14px;
+            font-weight: 600;
+            background: var(--surface-3);
+            border: 1px solid var(--border-light);
+            padding: 4px 12px;
+            border-radius: var(--radius-sm);
+            color: var(--cyan-accent);
+        }
+
+        .hero-bio {
+            font-size: 1.25rem;
+            color: var(--text-body);
+            max-width: 820px;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: #ffffff;
+            font-family: var(--f-display);
+            font-size: 16px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 16px 36px;
+            border-radius: var(--radius-full);
+            text-decoration: none;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 24px var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 0 35px var(--accent);
+        }
+
+        .btn-secondary {
+            background-color: var(--surface-2);
+            color: #ffffff;
+            font-family: var(--f-body);
+            font-size: 15px;
+            font-weight: 600;
+            padding: 15px 28px;
+            border-radius: var(--radius-full);
+            text-decoration: none;
+            border: 1px solid var(--border-light);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--surface-3);
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .btn-ghost-copy {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px dashed var(--border-light);
+            padding: 14px 24px;
+            border-radius: var(--radius-full);
+            font-size: 14px;
+            font-family: var(--f-mono);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.25s ease;
+        }
+
+        .btn-ghost-copy:hover {
+            color: #ffffff;
+            border-color: var(--cyan-accent);
+            background: rgba(0, 240, 255, 0.05);
+        }
+
+        /* Marquee Strip */
+        .marquee-strip {
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 24px 0;
+            background: var(--surface-1);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            position: relative;
+            z-index: 1;
+        }
+
+        .marquee-track {
+            display: inline-block;
+            font-family: var(--f-display);
+            font-size: 5.5rem;
+            font-weight: 900;
+            color: var(--text-ghost);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            animation: marqueeAnim 24s linear infinite;
+        }
+
+        .marquee-track span {
+            color: rgba(255, 42, 59, 0.2);
+        }
+
+        @keyframes marqueeAnim {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* By The Numbers Grid */
+        #numbers {
+            padding: 80px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .numbers-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 20px;
+        }
+
+        .number-card {
+            background: var(--surface-1);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 28px 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .number-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .number-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--border-light);
+            background: var(--surface-2);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+        }
+
+        .number-card:hover::before {
+            opacity: 1;
+        }
+
+        .number-val {
+            font-family: var(--f-display);
+            font-size: clamp(2.5rem, 3.5vw, 3.8rem);
+            font-weight: 900;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .number-label {
+            font-size: 12.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-heading);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .number-sub {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* Rare Differentiators Section */
+        #differentiators {
+            padding: 100px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .diff-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .diff-card {
+            background: linear-gradient(180deg, var(--surface-1) 0%, var(--surface-2) 100%);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 36px 28px;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .diff-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--border-glow);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(255, 42, 59, 0.15);
+        }
+
+        .diff-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: var(--radius-md);
+            background: var(--surface-3);
+            border: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            margin-bottom: 24px;
+            font-size: 22px;
+        }
+
+        .diff-title {
+            font-size: 1.3rem;
+            margin-bottom: 14px;
+            color: #ffffff;
+            letter-spacing: -0.01em;
+        }
+
+        .diff-desc {
+            font-size: 0.95rem;
+            color: var(--text-body);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .diff-badge {
+            font-family: var(--f-mono);
+            font-size: 11.5px;
+            color: var(--cyan-accent);
+            background: rgba(0, 240, 255, 0.08);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            width: fit-content;
+        }
+
+        /* Flagship Projects Section */
+        #projects {
+            padding: 100px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .filter-container {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 48px;
+        }
+
+        .filter-btn {
+            background: var(--surface-1);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 10px 22px;
+            border-radius: var(--radius-full);
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.25s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            color: #ffffff;
+            background: var(--surface-3);
+            border-color: var(--accent);
+            box-shadow: 0 0 16px var(--accent-soft);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+
+        .project-card {
+            background: var(--surface-1);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all 0.35s ease;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--border-light);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+        }
+
+        .project-header-img {
+            height: 240px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            background: #14141d;
+        }
+
+        .project-header-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.65;
+            transition: transform 0.6s ease, opacity 0.6s ease;
+        }
+
+        .project-card:hover .project-header-img img {
+            transform: scale(1.05);
+            opacity: 0.85;
+        }
+
+        .project-category-tag {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(9, 9, 11, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border-light);
+            color: var(--accent);
+            font-family: var(--f-mono);
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            z-index: 2;
+        }
+
+        .project-status-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(9, 9, 11, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border-light);
+            color: #ffffff;
+            font-family: var(--f-mono);
+            font-size: 11.5px;
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .project-status-badge.live {
+            color: var(--emerald-accent);
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+
+        .project-body {
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .project-name {
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+            color: #ffffff;
+            letter-spacing: -0.01em;
+        }
+
+        .project-summary {
+            font-size: 1rem;
+            color: var(--text-body);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .project-highlights {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 16px 20px;
+            margin-bottom: 24px;
+            font-size: 0.9rem;
+            color: var(--text-body);
+        }
+
+        .project-highlights strong {
+            color: var(--amber-accent);
+            font-weight: 600;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 28px;
+        }
+
+        .tech-tag {
+            font-family: var(--f-mono);
+            font-size: 11px;
+            background: var(--surface-3);
+            border: 1px solid var(--border);
+            color: #d4d4d8;
+            padding: 4px 10px;
+            border-radius: var(--radius-sm);
+        }
+
+        .project-footer {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .btn-modal-open {
+            background: var(--surface-3);
+            border: 1px solid var(--border-light);
+            color: #ffffff;
+            font-size: 13.5px;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: var(--radius-full);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.25s ease;
+        }
+
+        .btn-modal-open:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            box-shadow: 0 0 16px var(--accent-glow);
+        }
+
+        .project-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .project-ext-link {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-body);
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+
+        .project-ext-link:hover {
+            color: #ffffff;
+            border-color: var(--accent);
+            background: var(--surface-3);
+            transform: scale(1.1);
+        }
+
+        /* Tiered Core Competencies Matrix */
+        #skills {
+            padding: 100px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tiers-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .tier-column {
+            background: var(--surface-1);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 36px 28px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tier-column.tier-1 {
+            border-color: rgba(255, 42, 59, 0.4);
+            box-shadow: 0 0 30px rgba(255, 42, 59, 0.08);
+        }
+
+        .tier-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tier-badge {
+            font-family: var(--f-mono);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+        }
+
+        .tier-badge.expert {
+            background: var(--accent-soft);
+            color: var(--accent);
+            border: 1px solid rgba(255, 42, 59, 0.3);
+        }
+
+        .tier-badge.advanced {
+            background: rgba(0, 240, 255, 0.08);
+            color: var(--cyan-accent);
+            border: 1px solid rgba(0, 240, 255, 0.25);
+        }
+
+        .tier-badge.tools {
+            background: rgba(255, 183, 3, 0.08);
+            color: var(--amber-accent);
+            border: 1px solid rgba(255, 183, 3, 0.25);
+        }
+
+        .tier-title {
+            font-size: 1.5rem;
+            color: #ffffff;
+        }
+
+        .skill-group {
+            margin-bottom: 24px;
+        }
+
+        .skill-group-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .skill-group-items {
+            list-style: none;
+        }
+
+        .skill-item {
+            font-size: 14px;
+            color: var(--text-body);
+            padding: 6px 0 6px 16px;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .skill-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 12px;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .tier-column.tier-2 .skill-item::before {
+            background: var(--cyan-accent);
+        }
+
+        .tier-column.tier-3 .skill-item::before {
+            background: var(--amber-accent);
+        }
+
+        /* Experience & Education Section */
+        #experience {
+            padding: 100px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 48px;
+        }
+
+        .timeline-col {
+            background: var(--surface-1);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 40px 36px;
+        }
+
+        .timeline-col-title {
+            font-size: 1.8rem;
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #ffffff;
+        }
+
+        .timeline-items {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            position: relative;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 28px;
+            border-left: 2px solid var(--border-light);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 4px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        .timeline-year {
+            font-family: var(--f-mono);
+            font-size: 12px;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .timeline-role {
+            font-size: 1.25rem;
+            color: #ffffff;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .timeline-org {
+            font-size: 0.95rem;
+            color: var(--cyan-accent);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .timeline-desc {
+            font-size: 0.92rem;
+            color: var(--text-body);
+            line-height: 1.6;
+        }
+
+        /* 30s Pitch Box */
+        #pitch-box {
+            padding: 60px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .pitch-card {
+            background: linear-gradient(135deg, #14141e 0%, #1f1f2e 100%);
+            border: 1px solid rgba(255, 42, 59, 0.35);
+            border-radius: var(--radius-lg);
+            padding: 48px;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 40px;
+            align-items: center;
+            box-shadow: 0 16px 50px rgba(0,0,0,0.6), 0 0 30px rgba(255, 42, 59, 0.1);
+        }
+
+        .pitch-content h3 {
+            font-size: 2.2rem;
+            margin-bottom: 16px;
+        }
+
+        .pitch-content p {
+            font-size: 1.05rem;
+            color: #d4d4d8;
+            line-height: 1.75;
+            margin-bottom: 20px;
+        }
+
+        .pitch-points {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+
+        .pitch-points li {
+            font-size: 0.95rem;
+            color: var(--text-body);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pitch-points li i {
+            color: var(--accent);
+        }
+
+        .pitch-actions {
+            background: var(--surface-1);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 32px;
+            text-align: center;
+        }
+
+        .pitch-actions h4 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+        }
+
+        .pitch-actions p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        /* Contact Section */
+        #contact {
+            padding: 100px 40px 140px;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+        }
+
+        .contact-card-info {
+            background: var(--surface-1);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 48px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .contact-items {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin: 36px 0;
+        }
+
+        .contact-link-item {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            text-decoration: none;
+            color: inherit;
+            padding: 16px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            transition: all 0.25s ease;
+        }
+
+        .contact-link-item:hover {
+            border-color: var(--accent);
+            transform: translateX(6px);
+            background: var(--surface-3);
+        }
+
+        .contact-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--surface-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 18px;
+        }
+
+        .contact-meta span {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+        }
+
+        .contact-meta strong {
+            font-size: 1.05rem;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .social-row {
+            display: flex;
+            gap: 14px;
+        }
+
+        .social-circle-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+
+        .social-circle-btn:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 0 16px var(--accent-glow);
+        }
+
+        .contact-form-box {
+            background: var(--surface-1);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 48px 40px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-family: var(--f-mono);
+            font-size: 12px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            background: var(--surface-2);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-sm);
+            padding: 14px 18px;
+            color: #ffffff;
+            font-family: var(--f-body);
+            font-size: 15px;
+            outline: none;
+            transition: all 0.25s ease;
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 14px var(--accent-soft);
+            background: var(--surface-3);
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            background: #060608;
+            padding: 60px 40px 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-brand {
+            font-family: var(--f-display);
+            font-size: 1.4rem;
+            color: #ffffff;
+            font-weight: 900;
+            letter-spacing: -0.01em;
+        }
+
+        .footer-tagline {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 13.5px;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: #ffffff;
+        }
+
+        /* Interactive Project Detail Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-card {
+            background: var(--surface-1);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 820px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 35px var(--accent-soft);
+            transform: translateY(30px) scale(0.96);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .modal-overlay.active .modal-card {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--surface-3);
+            border: 1px solid var(--border-light);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            z-index: 10;
+            transition: all 0.2s ease;
+        }
+
+        .modal-close-btn:hover {
+            background: var(--accent);
+            transform: rotate(90deg);
+        }
+
+        .modal-header {
+            padding: 36px 36px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-body {
+            padding: 32px 36px;
+        }
+
+        .modal-body h4 {
+            font-size: 1.1rem;
+            color: var(--accent);
+            margin: 24px 0 10px;
+            letter-spacing: 0.05em;
+        }
+
+        .modal-body h4:first-child {
+            margin-top: 0;
+        }
+
+        .modal-body p {
+            color: #d4d4d8;
+            font-size: 0.98rem;
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .arch-diagram-box {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            font-family: var(--f-mono);
+            font-size: 12.5px;
+            color: var(--cyan-accent);
+            line-height: 1.8;
+            margin: 16px 0 24px;
+        }
+
+        .modal-footer {
+            padding: 20px 36px 36px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Toast Notification */
+        #toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--surface-3);
+            border: 1px solid var(--accent);
+            color: #ffffff;
+            padding: 14px 24px;
+            border-radius: var(--radius-md);
+            font-family: var(--f-mono);
+            font-size: 13.5px;
+            z-index: 100000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+        }
+
+        #toast.active {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 1200px) {
+            .numbers-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .diff-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .tiers-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Premium Social Connect Section */
+        #connect {
+            padding: 100px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .connect-tag-emerald {
+            font-family: var(--f-mono);
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: #10b981;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            background: rgba(16, 185, 129, 0.1);
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .connect-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+
+        .connect-card {
+            background: #ffffff;
+            color: #09090b;
+            border-radius: 24px;
+            padding: 44px 38px;
+            border: 2px solid rgba(16, 185, 129, 0.2);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4), 0 0 25px rgba(16, 185, 129, 0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .connect-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #10b981, #00dc82, #10b981);
+            opacity: 0.85;
+        }
+
+        .connect-card:hover {
+            transform: translateY(-8px);
+            border-color: #10b981;
+            box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(16, 185, 129, 0.35);
+        }
+
+        .connect-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 28px;
+        }
+
+        .connect-platform-icon-box {
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+            background: #09090b;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.35s ease, background 0.35s ease, color 0.35s ease;
+        }
+
+        .connect-card:hover .connect-platform-icon-box {
+            transform: scale(1.08) rotate(-3deg);
+            background: #10b981;
+            color: #ffffff;
+        }
+
+        .connect-verified-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #ecfdf5;
+            color: #065f46;
+            font-family: var(--f-mono);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            border: 1px solid #a7f3d0;
+        }
+
+        .connect-card-title {
+            font-family: var(--f-display);
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: #09090b;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            margin-bottom: 6px;
+            line-height: 1.1;
+        }
+
+        .connect-card-handle {
+            font-family: var(--f-mono);
+            font-size: 13.5px;
+            color: #059669;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .connect-card-desc {
+            font-size: 1.05rem;
+            color: #374151;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .connect-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 32px;
+        }
+
+        .connect-chip {
+            background: #f1f5f9;
+            color: #1e293b;
+            font-family: var(--f-mono);
+            font-size: 12px;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .connect-chip-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #10b981;
+        }
+
+        .connect-card-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .connect-btn-primary {
+            flex: 1;
+            background: #09090b;
+            color: #ffffff;
+            font-family: var(--f-display);
+            font-size: 15px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 14px 24px;
+            border-radius: var(--radius-full);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+        }
+
+        .connect-btn-primary:hover {
+            background: #10b981;
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4);
+        }
+
+        .connect-btn-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .connect-btn-icon:hover {
+            background: #10b981;
+            color: #ffffff;
+            border-color: #10b981;
+            transform: scale(1.08);
+        }
+
+        @media (max-width: 1024px) {
+            .hero-bg-portrait {
+                object-position: center 25%;
+                opacity: 0.35;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .projects-grid, .timeline-grid, .contact-grid, .pitch-card, .connect-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-wrap, #hero, #numbers, #differentiators, #projects, #skills, #experience, #pitch-box, #connect, #contact {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+            .nav-links {
+                display: none; /* Mobile nav */
+            }
+            .number-card {
+                padding: 20px 14px;
+            }
+            .number-val {
+                font-size: 2.4rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-bg-portrait {
+                object-position: center 20%;
+                opacity: 0.28;
+                transform: scale(1.12);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .numbers-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .diff-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .btn-primary, .btn-secondary, .btn-ghost-copy {
+                justify-content: center;
+            }
+            .footer-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-bg-portrait {
+                object-position: center 18%;
+                opacity: 0.22;
+                transform: scale(1.2);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-bg"></div>
+    <div class="grid-overlay"></div>
+    
+    <div id="cursor-dot"></div>
+    <div id="cursor-ring"></div>
+
+    <!-- Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="#hero" class="nav-brand">
+                <div class="nav-avatar">CS</div>
+                <span class="nav-name">CHINMAY SHASTRY L</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#hero" class="active">Home</a></li>
+                <li><a href="#numbers">Impact</a></li>
+                <li><a href="#projects">Flagship Projects</a></li>
+                <li><a href="#skills">Competencies</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#connect">Connect</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#contact" class="nav-cta">
+                <i data-lucide="sparkles" style="width: 14px; height: 14px;"></i>
+                Let's Build
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <!-- Hero Background Portrait Art (Scoped strictly to hero container) -->
+        <div class="hero-bg-portrait-wrap" aria-hidden="true">
+            <img src="/hero-portrait.png" alt="Chinmay Shastry L Portrait Art" class="hero-bg-portrait">
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-status-pill reveal">
+                <span class="pulse-dot"></span>
+                OPEN FOR FULL-STACK AI, QUANT & WEB3 ROLES
+            </div>
+            
+            <h1 class="hero-title reveal">
+                CHINMAY <span class="highlight">SHASTRY L</span>
+            </h1>
+            
+            <div class="hero-role reveal">
+                Full-Stack AI Engineer &amp; Data Analytics
+                <span class="role-badge">AI / LLMs &times; Data Science &times; Web3</span>
+            </div>
+            
+            <p class="hero-bio reveal">
+                Passionate <strong>AI</strong>, <strong>Data Science</strong>, and <strong>Blockchain</strong> enthusiast with a strong interest in building innovative, real-world solutions. Skilled in developing intelligent systems, data-driven applications, and emerging technology projects, with a focus on continuous learning, problem-solving, and creating impactful digital products.
+            </p>
+            
+            <div class="hero-actions reveal">
+                <a href="#projects" class="btn-primary">
+                    <i data-lucide="layers" style="width: 18px; height: 18px;"></i>
+                    Explore Flagship Systems
+                </a>
+                <button class="btn-ghost-copy" onclick="copyElevatorPitch()">
+                    <i data-lucide="copy" style="width: 16px; height: 16px;"></i>
+                    Copy 30s Pitch
+                </button>
+                <a href="https://github.com/Chinmaysl29" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                    <i data-lucide="github" style="width: 18px; height: 18px;"></i>
+                    GitHub (15+ Repos)
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee Banner -->
+    <div class="marquee-strip">
+        <div class="marquee-track">
+            AUTONOMOUS AGENTIC AI <span>&bull;</span> NIFTY100 QUANT SCREENER <span>&bull;</span> QUBIC SMART PAYMENTS <span>&bull;</span> TIME-SERIES LSTM FORECASTING <span>&bull;</span> FULL-STACK PIPELINES <span>&bull;</span> 
+            AUTONOMOUS AGENTIC AI <span>&bull;</span> NIFTY100 QUANT SCREENER <span>&bull;</span> QUBIC SMART PAYMENTS <span>&bull;</span> TIME-SERIES LSTM FORECASTING <span>&bull;</span> FULL-STACK PIPELINES <span>&bull;</span> 
+        </div>
+    </div>
+
+    <!-- By The Numbers Grid -->
+    <section id="numbers">
+        <div class="section-header reveal">
+            <span class="section-tag">
+                <i data-lucide="bar-chart-2" style="width: 14px; height: 14px;"></i>
+                Quantitative Proof
+            </span>
+            <h2 class="section-title">BY THE NUMBERS</h2>
+            <p class="section-subtitle">Shipped products, institutional datasets, and production-grade architectures built for real-world impact.</p>
+        </div>
+
+        <div class="numbers-grid">
+            <div class="number-card reveal">
+                <div class="number-val">15+</div>
+                <div class="number-label">GitHub Repos</div>
+                <div class="number-sub">Shipped products, not abandoned concepts</div>
+            </div>
+            <div class="number-card reveal">
+                <div class="number-val">3</div>
+                <div class="number-label">Live Deployments</div>
+                <div class="number-sub">Production products with user adoption</div>
+            </div>
+            <div class="number-card reveal">
+                <div class="number-val">92</div>
+                <div class="number-label">NIFTY100 Analyzed</div>
+                <div class="number-sub">Quantitative institutional dataset coverage</div>
+            </div>
+            <div class="number-card reveal">
+                <div class="number-val">13</div>
+                <div class="number-label">Years Data</div>
+                <div class="number-sub">Historical market metrics backtested</div>
+            </div>
+            <div class="number-card reveal">
+                <div class="number-val">56</div>
+                <div class="number-label">Peer Groups</div>
+                <div class="number-sub">Financial sector comparative models</div>
+            </div>
+            <div class="number-card reveal">
+                <div class="number-val">5+</div>
+                <div class="number-label">Hackathons</div>
+                <div class="number-sub">Innovation wins (Mumbai Hacks & Web3)</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rare Differentiators -->
+    <section id="differentiators">
+        <div class="section-header reveal">
+            <span class="section-tag">
+                <i data-lucide="award" style="width: 14px; height: 14px;"></i>
+                Strategic Advantage
+            </span>
+            <h2 class="section-title">UNIQUE DIFFERENTIATORS</h2>
+            <p class="section-subtitle">What sets my engineering approach apart from conventional developers.</p>
+        </div>
+
+        <div class="diff-grid">
+            <div class="diff-card reveal">
+                <div>
+                    <div class="diff-icon">
+                        <i data-lucide="cpu"></i>
+                    </div>
+                    <h3 class="diff-title">Rare Skill Trifecta</h3>
+                    <p class="diff-desc">Production-grade depth spanning <strong>Advanced AI/LLMs</strong>, <strong>Quantitative Finance</strong>, and <strong>Web3 Blockchain</strong>.</p>
+                </div>
+                <div class="diff-badge">{AI} + {Quant} + {Web3}</div>
+            </div>
+
+            <div class="diff-card reveal">
+                <div>
+                    <div class="diff-icon">
+                        <i data-lucide="trending-up"></i>
+                    </div>
+                    <h3 class="diff-title">Indian Market Depth</h3>
+                    <p class="diff-desc">Native expertise in NSE/BSE, NIFTY100 indices, peer evaluation, and automated PDF compliance reports.</p>
+                </div>
+                <div class="diff-badge">NSE/BSE &middot; 92 Equities</div>
+            </div>
+
+            <div class="diff-card reveal">
+                <div>
+                    <div class="diff-icon">
+                        <i data-lucide="rocket"></i>
+                    </div>
+                    <h3 class="diff-title">Production Velocity</h3>
+                    <p class="diff-desc">Live deployments (e.g. Q-Pay on Qubic) with real users and external developer adoption, not just local demos.</p>
+                </div>
+                <div class="diff-badge">Live @ qubic-qpay.vercel.app</div>
+            </div>
+
+            <div class="diff-card reveal">
+                <div>
+                    <div class="diff-icon">
+                        <i data-lucide="bot"></i>
+                    </div>
+                    <h3 class="diff-title">Autonomous Mindset</h3>
+                    <p class="diff-desc">End-to-end architecture: Ingest raw data &rarr; ML modeling &rarr; Agentic reasoning &rarr; User-facing automated dashboards.</p>
+                </div>
+                <div class="diff-badge">Zero-touch Pipelines</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flagship Projects Section -->
+    <section id="projects">
+        <div class="section-header reveal">
+            <span class="section-tag">
+                <i data-lucide="code-2" style="width: 14px; height: 14px;"></i>
+                Production Proof
+            </span>
+            <h2 class="section-title">FLAGSHIP SYSTEMS</h2>
+            <p class="section-subtitle">Autonomous AI reasoning engines, quantitative screener suites, and decentralized financial gateways.</p>
+        </div>
+
+        <div class="filter-container reveal">
+            <button class="filter-btn active" onclick="filterProjects('all')">All Systems</button>
+            <button class="filter-btn" onclick="filterProjects('ai')">Agentic AI &amp; LLMs</button>
+            <button class="filter-btn" onclick="filterProjects('fintech')">Fintech &amp; Quant</button>
+            <button class="filter-btn" onclick="filterProjects('web3')">Web3 &amp; Blockchain</button>
+            <button class="filter-btn" onclick="filterProjects('health')">Healthcare AI</button>
+        </div>
+
+        <div class="projects-grid">
+            <!-- Project 1: LLM Agentic Analytics -->
+            <div class="project-card reveal" data-category="ai">
+                <div class="project-header-img">
+                    <span class="project-category-tag">Agentic AI / LLMs</span>
+                    <span class="project-status-badge live">
+                        <span class="pulse-dot"></span> Most Active Repo
+                    </span>
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80" alt="Agentic AI Analytics">
+                </div>
+                <div class="project-body">
+                    <h3 class="project-name">LLM-Agentic-Data-Analytics</h3>
+                    <p class="project-summary">
+                        Autonomous AI analytics system converting natural language prompts into SQL/Pandas execution pipelines, anomaly detection, and dynamic visual dashboards without manual intervention.
+                    </p>
+                    <div class="project-highlights">
+                        <strong>Core Innovation:</strong> Multi-step autonomous reasoning using Claude API orchestration, automated database schema inspection, and self-correcting query execution.
+                    </div>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Claude API</span>
+                        <span class="tech-tag">LangChain</span>
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Flask</span>
+                        <span class="tech-tag">Pandas</span>
+                        <span class="tech-tag">Plotly</span>
+                        <span class="tech-tag">SQL</span>
+                    </div>
+                    <div class="project-footer">
+                        <button class="btn-modal-open" onclick="openProjectModal('agentic-analytics')">
+                            <i data-lucide="info" style="width: 14px; height: 14px;"></i> System Architecture
+                        </button>
+                        <div class="project-links">
+                            <a href="https://github.com/Chinmaysl29" target="_blank" rel="noreferrer" class="project-ext-link" title="GitHub Repo">
+                                <i data-lucide="github" style="width: 16px; height: 16px;"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2: BLUESTOCKS Capstone -->
+            <div class="project-card reveal" data-category="fintech">
+                <div class="project-header-img">
+                    <span class="project-category-tag">Quantitative Finance</span>
+                    <span class="project-status-badge">
+                        <i data-lucide="check-circle-2" style="width: 12px; height: 12px; color: var(--amber-accent);"></i> Bluestock Capstone
+                    </span>
+                    <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=80" alt="NIFTY100 Screener">
+                </div>
+                <div class="project-body">
+                    <h3 class="project-name">BLUESTOCKS NIFTY100 Screener</h3>
+                    <p class="project-summary">
+                        Institutional-grade quantitative financial screener evaluating 92 companies across 56 peer groups using 13 years of historical financial data and 12+ valuation metrics with auto-generated PDF reports.
+                    </p>
+                    <div class="project-highlights">
+                        <strong>Institutional Scale:</strong> Automated valuation &amp; momentum scoring, historical backtesting, peer benchmark ranking, and automated ReportLab PDF generation.
+                    </div>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Pandas</span>
+                        <span class="tech-tag">yfinance</span>
+                        <span class="tech-tag">NSE/BSE APIs</span>
+                        <span class="tech-tag">ReportLab</span>
+                        <span class="tech-tag">Quant Finance</span>
+                    </div>
+                    <div class="project-footer">
+                        <button class="btn-modal-open" onclick="openProjectModal('bluestocks-screener')">
+                            <i data-lucide="info" style="width: 14px; height: 14px;"></i> System Architecture
+                        </button>
+                        <div class="project-links">
+                            <a href="https://github.com/Chinmaysl29" target="_blank" rel="noreferrer" class="project-ext-link" title="GitHub Repo">
+                                <i data-lucide="github" style="width: 16px; height: 16px;"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3: Q-Pay Decentralized Gateway -->
+            <div class="project-card reveal" data-category="web3">
+                <div class="project-header-img">
+                    <span class="project-category-tag">Blockchain / Web3</span>
+                    <span class="project-status-badge live">
+                        <span class="pulse-dot"></span> Live in Production
+                    </span>
+                    <img src="/qubic-pay.jpg" alt="Qubic Pay - Crypto Payments Made Simple">
+                </div>
+                <div class="project-body">
+                    <h3 class="project-name">Q-Pay (Qubic Payment Gateway)</h3>
+                    <p class="project-summary">
+                        High-speed decentralized crypto payment gateway enabling e-commerce merchants to accept crypto payments via dynamic QR codes with real-time settlement on the Qubic network.
+                    </p>
+                    <div class="project-highlights">
+                        <strong>Adoption &amp; Speed:</strong> Live product with 3rd-party merchant adoption, sub-second settlement confirmation, and zero custodial middleman risk.
+                    </div>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Qubic Smart Contracts</span>
+                        <span class="tech-tag">TypeScript</span>
+                        <span class="tech-tag">React</span>
+                        <span class="tech-tag">TailwindCSS</span>
+                        <span class="tech-tag">Web3 APIs</span>
+                        <span class="tech-tag">Vercel</span>
+                    </div>
+                    <div class="project-footer">
+                        <button class="btn-modal-open" onclick="openProjectModal('q-pay-gateway')">
+                            <i data-lucide="info" style="width: 14px; height: 14px;"></i> System Architecture
+                        </button>
+                        <div class="project-links">
+                            <a href="https://qubic-qpay.vercel.app" target="_blank" rel="noreferrer" class="project-ext-link" title="Live Product Demo">
+                                <i data-lucide="external-link" style="width: 16px; height: 16px;"></i>
+                            </a>
+                            <a href="https://github.com/Chinmaysl29" target="_blank" rel="noreferrer" class="project-ext-link" title="GitHub Repo">
+                                <i data-lucide="github" style="width: 16px; height: 16px;"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 4: LSTM Stock Predictor -->
+            <div class="project-card reveal" data-category="fintech">
+                <div class="project-header-img">
+                    <span class="project-category-tag">Deep Learning / Quant</span>
+                    <span class="project-status-badge">
+                        <i data-lucide="cpu" style="width: 12px; height: 12px; color: var(--cyan-accent);"></i> Neural Engine
+                    </span>
+                    <img src="/stock-predictor.png" alt="AI-Powered Stock Market Prediction">
+                </div>
+                <div class="project-body">
+                    <h3 class="project-name">LSTM Stock Predictor &amp; Forecaster</h3>
+                    <p class="project-summary">
+                        Deep learning time-series neural network forecasting equity price trajectories with multi-layer LSTM cells, backtesting momentum signals, and real-time visualization dashboards.
+                    </p>
+                    <div class="project-highlights">
+                        <strong>Predictive ML:</strong> Trained on multi-decade financial time series with rolling lookback windows, loss convergence analysis, and risk/reward backtesting metrics.
+                    </div>
+                    <div class="tech-tags">
+                        <span class="tech-tag">TensorFlow/Keras</span>
+                        <span class="tech-tag">LSTM</span>
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">NumPy</span>
+                        <span class="tech-tag">Scikit-learn</span>
+                        <span class="tech-tag">Plotly</span>
+                    </div>
+                    <div class="project-footer">
+                        <button class="btn-modal-open" onclick="openProjectModal('lstm-predictor')">
+                            <i data-lucide="info" style="width: 14px; height: 14px;"></i> System Architecture
+                        </button>
+                        <div class="project-links">
+                            <a href="https://github.com/Chinmaysl29" target="_blank" rel="noreferrer" class="project-ext-link" title="GitHub Repo">
+                                <i data-lucide="github" style="width: 16px; height: 16px;"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 5: MediPilot Nexus & Ojasya -->
+            <div class="project-card reveal" data-category="health">
+                <div class="project-header-img">
+                    <span class="project-category-tag">Healthcare AI</span>
+                    <span class="project-status-badge">
+                        <i data-lucide="trophy" style="width: 12px; height: 12px; color: #ffb703;"></i> Mumbai Hacks Winner
+                    </span>
+                    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80" alt="MediPilot Nexus">
+                </div>
+                <div class="project-body">
+                    <h3 class="project-name">MediPilot Nexus &amp; Ojasya</h3>
+                    <p class="project-summary">
+                        Clinical decision support system and AI healthcare triage platform analyzing patient symptoms, vitals, and clinical histories for rapid emergency diagnosis.
+                    </p>
+                    <div class="project-highlights">
+                        <strong>Hackathon Champion:</strong> Built under intense hackathon conditions, awarded top honors at Mumbai Hacks for AI/HealthTech innovation.
+                    </div>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Healthcare ML</span>
+                        <span class="tech-tag">NLP</span>
+                        <span class="tech-tag">Clinical AI</span>
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Flask</span>
+                    </div>
+                    <div class="project-footer">
+                        <button class="btn-modal-open" onclick="openProjectModal('medipilot-health')">
+                            <i data-lucide="info" style="width: 14px; height: 14px;"></i> System Architecture
+                        </button>
+                        <div class="project-links">
+                            <a href="https://github.com/Chinmaysl29" target="_blank" rel="noreferrer" class="project-ext-link" title="GitHub Repo">
+                                <i data-lucide="github" style="width: 16px; height: 16px;"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 6: Unsupervised Clustering & Vision -->
+            <div class="project-card reveal" data-category="ai">
+                <div class="project-header-img">
+                    <span class="project-category-tag">Machine Learning / Vision</span>
+                    <span class="project-status-badge">
+                        <i data-lucide="git-branch" style="width: 12px; height: 12px;"></i> Active Research
+                    </span>
+                    <img src="/customer-segmentation.png" alt="AI-Powered Customer Segmentation">
+                </div>
+                <div class="project-body">
+                    <h3 class="project-name">Customer Segmentation &amp; CNNs</h3>
+                    <p class="project-summary">
+                        Unsupervised customer clustering algorithms (K-Means, PCA, Hierarchical) and Convolutional Neural Networks (CNNs) for image classification and feature extraction.
+                    </p>
+                    <div class="project-highlights">
+                        <strong>Algorithmic Benchmarking:</strong> Silhouette score evaluations, dimensionality reduction, and convolutional feature map visualizations.
+                    </div>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Scikit-learn</span>
+                        <span class="tech-tag">TensorFlow</span>
+                        <span class="tech-tag">K-Means</span>
+                        <span class="tech-tag">CNNs</span>
+                        <span class="tech-tag">Computer Vision</span>
+                    </div>
+                    <div class="project-footer">
+                        <button class="btn-modal-open" onclick="openProjectModal('ml-vision')">
+                            <i data-lucide="info" style="width: 14px; height: 14px;"></i> System Architecture
+                        </button>
+                        <div class="project-links">
+                            <a href="https://github.com/Chinmaysl29" target="_blank" rel="noreferrer" class="project-ext-link" title="GitHub Repo">
+                                <i data-lucide="github" style="width: 16px; height: 16px;"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tiered Core Competencies Matrix -->
+    <section id="skills">
+        <div class="section-header reveal">
+            <span class="section-tag">
+                <i data-lucide="terminal" style="width: 14px; height: 14px;"></i>
+                Technical Architecture
+            </span>
+            <h2 class="section-title">CORE COMPETENCIES</h2>
+            <p class="section-subtitle">Tiered capability matrix categorizing production expertise, advanced frameworks, and development toolchains.</p>
+        </div>
+
+        <div class="tiers-container">
+            <!-- Tier 1: Expert -->
+            <div class="tier-column tier-1 reveal">
+                <div class="tier-header">
+                    <h3 class="tier-title">Tier 1</h3>
+                    <span class="tier-badge expert">Production Expert</span>
+                </div>
+                
+                <div class="skill-group">
+                    <h4 class="skill-group-title">
+                        <i data-lucide="bot" style="width: 16px; height: 16px; color: var(--accent);"></i>
+                        Agentic AI &amp; LLM Orchestration
+                    </h4>
+                    <ul class="skill-group-items">
+                        <li class="skill-item">Claude API &amp; Multi-turn Tool Calling</li>
+                        <li class="skill-item">LangChain Orchestration &amp; RAG Pipelines</li>
+                        <li class="skill-item">Structured JSON Output &amp; System Prompt Eng</li>
+                        <li class="skill-item">Autonomous Query Synthesis (NLP &rarr; SQL)</li>
+                    </ul>
+                </div>
+
+                <div class="skill-group">
+                    <h4 class="skill-group-title">
+                        <i data-lucide="trending-up" style="width: 16px; height: 16px; color: var(--accent);"></i>
+                        Quantitative Finance &amp; Screening
+                    </h4>
+                    <ul class="skill-group-items">
+                        <li class="skill-item">NIFTY100 &amp; NSE/BSE Market Data Ingestion</li>
+                        <li class="skill-item">Institutional Valuation &amp; Momentum Metrics</li>
+                        <li class="skill-item">Historical Backtesting &amp; Alpha Signals</li>
+                        <li class="skill-item">Automated ReportLab PDF Generation</li>
+                    </ul>
+                </div>
+
+                <div class="skill-group">
+                    <h4 class="skill-group-title">
+                        <i data-lucide="shield-check" style="width: 16px; height: 16px; color: var(--accent);"></i>
+                        Blockchain &amp; Web3 Systems
+                    </h4>
+                    <ul class="skill-group-items">
+                        <li class="skill-item">Qubic Smart Contracts &amp; Sub-second Logic</li>
+                        <li class="skill-item">Decentralized Payment Gateways (QR / POS)</li>
+                        <li class="skill-item">Real-time Settlement Verification</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Tier 2: Advanced -->
+            <div class="tier-column tier-2 reveal">
+                <div class="tier-header">
+                    <h3 class="tier-title">Tier 2</h3>
+                    <span class="tier-badge advanced">Advanced ML / DL</span>
+                </div>
+
+                <div class="skill-group">
+                    <h4 class="skill-group-title">
+                        <i data-lucide="brain" style="width: 16px; height: 16px; color: var(--cyan-accent);"></i>
+                        Machine Learning &amp; Neural Nets
+                    </h4>
+                    <ul class="skill-group-items">
+                        <li class="skill-item">TensorFlow / Keras &amp; PyTorch</li>
+                        <li class="skill-item">Scikit-learn Algorithms &amp; Benchmarks</li>
+                        <li class="skill-item">CNNs for Computer Vision &amp; Feature Maps</li>
+                        <li class="skill-item">Clustering (K-Means, PCA, Hierarchical)</li>
+                    </ul>
+                </div>
+
+                <div class="skill-group">
+                    <h4 class="skill-group-title">
+                        <i data-lucide="clock" style="width: 16px; height: 16px; color: var(--cyan-accent);"></i>
+                        Time-Series Forecasting
+                    </h4>
+                    <ul class="skill-group-items">
+                        <li class="skill-item">Multi-layer LSTM Neural Networks</li>
+                        <li class="skill-item">ARIMA &amp; Exponential Smoothing Models</li>
+                        <li class="skill-item">Rolling Lookback &amp; Momentum Signals</li>
+                        <li class="skill-item">Risk / Reward Metric Computation</li>
+                    </ul>
+                </div>
+
+                <div class="skill-group">
+                    <h4 class="skill-group-title">
+                        <i data-lucide="activity" style="width: 16px; height: 16px; color: var(--cyan-accent);"></i>
+                        Healthcare AI &amp; Triage
+                    </h4>
+                    <ul class="skill-group-items">
+                        <li class="skill-item">Clinical Decision Support Architecture</li>
+                        <li class="skill-item">Symptom Classification &amp; Triage Bots</li>
+                        <li class="skill-item">Emergency Alert Workflows</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Tier 3: Tools & Frameworks -->
+            <div class="tier-column tier-3 reveal">
+                <div class="tier-header">
+                    <h3 class="tier-title">Tier 3</h3>
+                    <span class="tier-badge tools">Tools &amp; Languages</span>
+                </div>
+
+                <div class="skill-group">
+                    <h4 class="skill-group-title">
+                        <i data-lucide="code" style="width: 16px; height: 16px; color: var(--amber-accent);"></i>
+                        Languages &amp; Core
+                    </h4>
+                    <ul class="skill-group-items">
+                        <li class="skill-item">Python (5+ Production Repositories)</li>
+                        <li class="skill-item">JavaScript / TypeScript (7+ Repos)</li>
+                        <li class="skill-item">C / C++ (High Performance Systems)</li>
+                        <li class="skill-item">SQL &amp; Relational Schema Design</li>
+                    </ul>
+                </div>
+
+                <div class="skill-group">
+                    <h4 class="skill-group-title">
+                        <i data-lucide="server" style="width: 16px; height: 16px; color: var(--amber-accent);"></i>
+                        Backend, Data &amp; DevOps
+                    </h4>
+                    <ul class="skill-group-items">
+                        <li class="skill-item">Flask &amp; Fast RESTful APIs</li>
+                        <li class="skill-item">Pandas, NumPy &amp; Data Pipeline ETL</li>
+                        <li class="skill-item">PostgreSQL &amp; Vector Databases</li>
+                        <li class="skill-item">Git, GitHub Actions &amp; CI/CD</li>
+                    </ul>
+                </div>
+
+                <div class="skill-group">
+                    <h4 class="skill-group-title">
+                        <i data-lucide="layout" style="width: 16px; height: 16px; color: var(--amber-accent);"></i>
+                        Frontend &amp; Visual Dashboards
+                    </h4>
+                    <ul class="skill-group-items">
+                        <li class="skill-item">React &amp; Modern Component Systems</li>
+                        <li class="skill-item">Plotly &amp; Dynamic Financial Charting</li>
+                        <li class="skill-item">TailwindCSS &amp; Vanilla CSS3</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience & Education Timeline -->
+    <section id="experience">
+        <div class="section-header reveal">
+            <span class="section-tag">
+                <i data-lucide="briefcase" style="width: 14px; height: 14px;"></i>
+                Career &amp; Education
+            </span>
+            <h2 class="section-title">EXPERIENCE TIMELINE</h2>
+            <p class="section-subtitle">Hands-on fintech internships, virtual software engineering simulations, and academic excellence.</p>
+        </div>
+
+        <div class="timeline-grid">
+            <!-- Experience Column -->
+            <div class="timeline-col reveal">
+                <h3 class="timeline-col-title">
+                    <i data-lucide="building" style="width: 24px; height: 24px; color: var(--accent);"></i>
+                    Experience &amp; Internships
+                </h3>
+                <div class="timeline-items">
+                    <div class="timeline-item">
+                        <div class="timeline-year">2024 &middot; INTERNSHIP</div>
+                        <div class="timeline-role">Quantitative Analyst &amp; Fintech Intern</div>
+                        <div class="timeline-org">Bluestock Fintech</div>
+                        <p class="timeline-desc">
+                            Engineered the institutional NIFTY100 financial screener across 92 equities and 56 peer groups. Implemented automated ReportLab PDF analysis reports, valuation scoring pipelines, and historical backtests.
+                        </p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-year">2024 &middot; VIRTUAL EXPERIENCE</div>
+                        <div class="timeline-role">Software Engineering Program</div>
+                        <div class="timeline-org">J.P. Morgan Chase (Forage)</div>
+                        <p class="timeline-desc">
+                            Built real-time financial market data visualization components using Python and Pandas. Simulated trader data feeds, correlation analysis, and automated price monitoring tools.
+                        </p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-year">2024 &middot; HACKATHON WINNER</div>
+                        <div class="timeline-role">AI / HealthTech Innovation Champion</div>
+                        <div class="timeline-org">Mumbai Hacks 2024</div>
+                        <p class="timeline-desc">
+                            Won top honors for developing MediPilot Nexus &amp; Ojasya — an AI-powered clinical decision triage engine combining NLP-based patient assessment with emergency routing.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Education Column -->
+            <div class="timeline-col reveal">
+                <h3 class="timeline-col-title">
+                    <i data-lucide="graduation-cap" style="width: 24px; height: 24px; color: var(--cyan-accent);"></i>
+                    Education &amp; Credentials
+                </h3>
+                <div class="timeline-items">
+                    <div class="timeline-item">
+                        <div class="timeline-year">2023 — 2027</div>
+                        <div class="timeline-role">B.Tech in CS (Data Science)</div>
+                        <div class="timeline-org">Sai Vidya Institute of Technology (SVIT Bengaluru)</div>
+                        <p class="timeline-desc">
+                            Focusing on Machine Learning, Neural Networks, Database Systems, and Distributed Computing. Maintaining a cumulative <strong>GPA of 7.2</strong> while shipping 15+ active open-source projects.
+                        </p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-year">SPECIALIZATION FOCUS</div>
+                        <div class="timeline-role">Autonomous Systems &amp; Quant Modeling</div>
+                        <div class="timeline-org">Autonomous AI Research</div>
+                        <p class="timeline-desc">
+                            Deep diving into Agentic Tool-Use, Claude API Orchestration, Time-Series Neural Modeling, and Decentralized Smart Contract Architecture.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 30-Second Elevator Pitch Box -->
+    <div id="pitch-box">
+        <div class="pitch-card reveal">
+            <div class="pitch-content">
+                <span class="section-tag" style="margin-bottom: 16px;">
+                    <i data-lucide="zap" style="width: 14px; height: 14px;"></i>
+                    The 30-Second Pitch
+                </span>
+                <h3>"I BUILD AUTONOMOUS SYSTEMS THAT SOLVE REAL PROBLEMS."</h3>
+                <p>
+                    I'm a full-stack AI + Fintech engineer who builds autonomous, data-driven systems at the intersection of machine learning, quantitative finance, and blockchain.
+                </p>
+                <ul class="pitch-points">
+                    <li><i data-lucide="check" style="width: 16px; height: 16px;"></i> <strong>Agentic AI:</strong> Shipped LLM analytics turning natural conversation &rarr; SQL dashboards</li>
+                    <li><i data-lucide="check" style="width: 16px; height: 16px;"></i> <strong>Fintech &amp; Quant:</strong> Built NIFTY100 screener across 92 companies &amp; 13 years data</li>
+                    <li><i data-lucide="check" style="width: 16px; height: 16px;"></i> <strong>Web3 Adoption:</strong> Shipped Q-Pay on Qubic with real user and developer adoption</li>
+                </ul>
+            </div>
+            <div class="pitch-actions">
+                <h4>Hiring or Collaborating?</h4>
+                <p>Copy my 30-second elevator pitch or reach out directly for full-stack AI, Quant, or Web3 roles.</p>
+                <button class="btn-primary" style="width: 100%; justify-content: center;" onclick="copyElevatorPitch()">
+                    <i data-lucide="copy" style="width: 16px; height: 16px;"></i>
+                    Copy 30s Pitch
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dedicated Social Connect Section -->
+    <section id="connect">
+        <div class="section-header reveal">
+            <span class="connect-tag-emerald">
+                <i data-lucide="share-2" style="width: 14px; height: 14px;"></i>
+                Find Me Online
+            </span>
+            <h2 class="section-title">CONNECT WITH ME</h2>
+            <p class="section-subtitle">Explore my work, projects, and professional journey across platforms.</p>
+        </div>
+
+        <div class="connect-grid">
+            <!-- GitHub Card -->
+            <div class="connect-card reveal">
+                <div>
+                    <div class="connect-card-top">
+                        <div class="connect-platform-icon-box">
+                            <i data-lucide="github" style="width: 28px; height: 28px;"></i>
+                        </div>
+                        <span class="connect-verified-pill">
+                            <span class="pulse-dot"></span> 15+ Repositories
+                        </span>
+                    </div>
+
+                    <h3 class="connect-card-title">GITHUB</h3>
+                    <div class="connect-card-handle">
+                        <i data-lucide="at-sign" style="width: 14px; height: 14px;"></i> Chinmaysl29
+                    </div>
+                    <p class="connect-card-desc">
+                        Explore my AI, Data Science, Blockchain, and Software Development projects.
+                    </p>
+
+                    <div class="connect-chips">
+                        <span class="connect-chip"><span class="connect-chip-dot"></span> 5+ Python ML Repos</span>
+                        <span class="connect-chip"><span class="connect-chip-dot"></span> 7+ Web &amp; TS Repos</span>
+                        <span class="connect-chip"><span class="connect-chip-dot"></span> Agentic AI Pipelines</span>
+                        <span class="connect-chip"><span class="connect-chip-dot"></span> Qubic Smart Contracts</span>
+                    </div>
+                </div>
+
+                <div class="connect-card-actions">
+                    <a href="https://github.com/Chinmaysl29" target="_blank" rel="noopener noreferrer" class="connect-btn-primary">
+                        <i data-lucide="external-link" style="width: 16px; height: 16px;"></i>
+                        Explore Projects
+                    </a>
+                    <button class="connect-btn-icon" onclick="copyText('https://github.com/Chinmaysl29', 'GitHub URL copied!')" title="Copy GitHub Profile URL" aria-label="Copy GitHub Profile URL">
+                        <i data-lucide="copy" style="width: 18px; height: 18px;"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- LinkedIn Card -->
+            <div class="connect-card reveal">
+                <div>
+                    <div class="connect-card-top">
+                        <div class="connect-platform-icon-box">
+                            <i data-lucide="linkedin" style="width: 28px; height: 28px;"></i>
+                        </div>
+                        <span class="connect-verified-pill">
+                            <span class="pulse-dot"></span> Open to Roles
+                        </span>
+                    </div>
+
+                    <h3 class="connect-card-title">LINKEDIN</h3>
+                    <div class="connect-card-handle">
+                        <i data-lucide="user-check" style="width: 14px; height: 14px;"></i> Chinmay Shastry L
+                    </div>
+                    <p class="connect-card-desc">
+                        Connect professionally and view my experience, achievements, and career journey.
+                    </p>
+
+                    <div class="connect-chips">
+                        <span class="connect-chip"><span class="connect-chip-dot"></span> Full-Stack AI &amp; Analytics</span>
+                        <span class="connect-chip"><span class="connect-chip-dot"></span> Bluestock &amp; J.P. Morgan</span>
+                        <span class="connect-chip"><span class="connect-chip-dot"></span> Mumbai Hacks Winner</span>
+                        <span class="connect-chip"><span class="connect-chip-dot"></span> Bengaluru, India</span>
+                    </div>
+                </div>
+
+                <div class="connect-card-actions">
+                    <a href="https://www.linkedin.com/in/chinmay-sl-b00773304/" target="_blank" rel="noopener noreferrer" class="connect-btn-primary">
+                        <i data-lucide="user-plus" style="width: 16px; height: 16px;"></i>
+                        Connect on LinkedIn
+                    </a>
+                    <button class="connect-btn-icon" onclick="copyText('https://www.linkedin.com/in/chinmay-sl-b00773304/', 'LinkedIn URL copied!')" title="Copy LinkedIn Profile URL" aria-label="Copy LinkedIn Profile URL">
+                        <i data-lucide="copy" style="width: 18px; height: 18px;"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="section-header reveal">
+            <span class="section-tag">
+                <i data-lucide="send" style="width: 14px; height: 14px;"></i>
+                Direct Connect
+            </span>
+            <h2 class="section-title">LET'S BUILD SOMETHING EXTRAORDINARY</h2>
+            <p class="section-subtitle">Share a challenging problem you're solving in AI, Fintech, or Web3. I'll know immediately if I can help you build and scale it.</p>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-card-info reveal">
+                <div>
+                    <h3 class="font-display" style="font-size: 2rem; margin-bottom: 12px;">DIRECT CHANNELS</h3>
+                    <p style="color: var(--text-muted); font-size: 0.95rem;">Fastest response via Email or LinkedIn.</p>
+
+                    <div class="contact-items">
+                        <a href="mailto:chinmaysl007@gmail.com" class="contact-link-item" onclick="copyText('chinmaysl007@gmail.com', 'Email copied!')">
+                            <div class="contact-icon">
+                                <i data-lucide="mail"></i>
+                            </div>
+                            <div class="contact-meta">
+                                <span>Direct Email</span>
+                                <strong>chinmaysl007@gmail.com</strong>
+                            </div>
+                        </a>
+
+                        <a href="tel:+91903647930" class="contact-link-item">
+                            <div class="contact-icon">
+                                <i data-lucide="phone"></i>
+                            </div>
+                            <div class="contact-meta">
+                                <span>Phone / WhatsApp</span>
+                                <strong>+91 90364 7930</strong>
+                            </div>
+                        </a>
+
+                        <div class="contact-link-item">
+                            <div class="contact-icon">
+                                <i data-lucide="map-pin"></i>
+                            </div>
+                            <div class="contact-meta">
+                                <span>Location</span>
+                                <strong>Bengaluru, Karnataka, India</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div style="font-size: 12px; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.1em; margin-bottom: 12px;">
+                        Social Profiles
+                    </div>
+                    <div class="social-row">
+                        <a href="https://github.com/Chinmaysl29" target="_blank" rel="noopener noreferrer" class="social-circle-btn" title="GitHub">
+                            <i data-lucide="github"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/chinmay-sl-b00773304/" target="_blank" rel="noopener noreferrer" class="social-circle-btn" title="LinkedIn">
+                            <i data-lucide="linkedin"></i>
+                        </a>
+                        <a href="mailto:chinmaysl007@gmail.com" class="social-circle-btn" title="Email Me">
+                            <i data-lucide="mail"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Box -->
+            <div class="contact-form-box reveal">
+                <h3 class="font-display" style="font-size: 1.8rem; margin-bottom: 8px;">SEND A MESSAGE</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 28px;">Have a project, role, or collaboration in mind?</p>
+                
+                <form id="contact-form" onsubmit="handleFormSubmit(event)">
+                    <div class="form-group">
+                        <label class="form-label" for="form-name">Your Name</label>
+                        <input type="text" id="form-name" class="form-input" placeholder="e.g. Satya Nadella" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="form-email">Your Email</label>
+                        <input type="email" id="form-email" class="form-input" placeholder="name@company.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="form-role">Subject / Role Type</label>
+                        <input type="text" id="form-role" class="form-input" placeholder="e.g. AI Engineer Role / Project Consultation">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="form-msg">Problem Description / Message</label>
+                        <textarea id="form-msg" class="form-textarea" rows="4" placeholder="Tell me about the problem you're solving..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+                        <i data-lucide="send" style="width: 16px; height: 16px;"></i>
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-inner">
+            <div>
+                <div class="footer-brand">CHINMAY SHASTRY L</div>
+                <div class="footer-tagline">Full-Stack AI Engineer &amp; Data Analytics &middot; Bengaluru, India</div>
+            </div>
+            <div class="footer-links">
+                <a href="#hero">Home</a>
+                <a href="#projects">Projects</a>
+                <a href="#skills">Skills</a>
+                <a href="#connect">Connect</a>
+                <a href="https://github.com/Chinmaysl29" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.linkedin.com/in/chinmay-sl-b00773304/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div style="color: var(--text-muted); font-size: 12px; font-family: var(--f-mono);">
+                &copy; 2026 Chinmay Shastry L. Built with speed &amp; precision.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Project Modal -->
+    <div class="modal-overlay" id="project-modal" onclick="handleModalOverlayClick(event)">
+        <div class="modal-card">
+            <button class="modal-close-btn" onclick="closeProjectModal()">
+                <i data-lucide="x"></i>
+            </button>
+            <div class="modal-header">
+                <div id="modal-category" class="section-tag" style="margin-bottom: 8px;">Category</div>
+                <h3 id="modal-title" class="font-display" style="font-size: 2.2rem; margin-bottom: 6px;">Project Title</h3>
+                <div id="modal-status" style="font-family: var(--f-mono); font-size: 12px; color: var(--emerald-accent);">Status</div>
+            </div>
+            <div class="modal-body" id="modal-content">
+                <!-- Dynamically injected -->
+            </div>
+            <div class="modal-footer" id="modal-footer-actions">
+                <!-- Dynamically injected -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast">
+        <i data-lucide="check-circle" style="color: var(--emerald-accent); width: 18px; height: 18px;"></i>
+        <span id="toast-text">Copied to clipboard!</span>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Custom Cursor Movement
+        const cursorDot = document.getElementById('cursor-dot');
+        const cursorRing = document.getElementById('cursor-ring');
+        let mouseX = 0, mouseY = 0;
+        let ringX = 0, ringY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            cursorDot.style.left = mouseX + 'px';
+            cursorDot.style.top = mouseY + 'px';
+        });
+
+        function animateRing() {
+            ringX += (mouseX - ringX) * 0.15;
+            ringY += (mouseY - ringY) * 0.15;
+            cursorRing.style.left = ringX + 'px';
+            cursorRing.style.top = ringY + 'px';
+            requestAnimationFrame(animateRing);
+        }
+        animateRing();
+
+        // Cursor Hover Effects on interactive elements
+        document.querySelectorAll('a, button, input, textarea, .project-card, .diff-card, .number-card').forEach(el => {
+            el.addEventListener('mouseenter', () => document.body.classList.add('hovered'));
+            el.addEventListener('mouseleave', () => document.body.classList.remove('hovered'));
+        });
+
+        // Intersection Observer for Reveal Animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.08 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Marquee Duplication for Seamless Scroll
+        const marqueeTrack = document.querySelector('.marquee-track');
+        if (marqueeTrack) {
+            marqueeTrack.innerHTML += marqueeTrack.innerHTML;
+        }
+
+        // Active Navigation Highlighting
+        const sections = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', () => {
+            const scrollY = window.pageYOffset;
+            sections.forEach(current => {
+                const sectionHeight = current.offsetHeight;
+                const sectionTop = current.offsetTop - 150;
+                const sectionId = current.getAttribute('id');
+                const navLink = document.querySelector(`.nav-links a[href*=${sectionId}]`);
+                if (navLink) {
+                    if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                        document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+                        navLink.classList.add('active');
+                    }
+                }
+            });
+        });
+
+        // Project Category Filtering
+        function filterProjects(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+
+            const cards = document.querySelectorAll('.project-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Project Modal Data
+        const projectDetails = {
+            'agentic-analytics': {
+                title: 'LLM-Agentic-Data-Analytics',
+                category: 'Agentic AI &amp; LLM Orchestration',
+                status: '⚡ Production-Ready | Most Active Repository',
+                content: `
+                    <h4>The Problem Solved</h4>
+                    <p>Traditional BI dashboards are static and require manual SQL queries or Python scripts whenever stakeholders have ad-hoc business questions. There is a huge latency gap between question &rarr; query &rarr; visualization.</p>
+                    
+                    <h4>Architectural Pipeline</h4>
+                    <div class="arch-diagram-box">
+                        [User Prompt] &rarr; [Claude API Intent Engine] &rarr; [SQL / Pandas Synthesis]
+                                      &darr;
+                        [Schema Validation &amp; Query Sandbox] &rarr; [Dynamic Plotly Execution]
+                                      &darr;
+                        [Autonomous Anomaly Detection &amp; Written Narrative Summary]
+                    </div>
+
+                    <h4>Key Innovations &amp; Proof Points</h4>
+                    <p>&bull; <strong>Autonomous Tool Orchestration:</strong> Leverages Claude API multi-turn function calling to inspect schema headers, generate syntax-checked SQL/Pandas code, and self-heal on query errors.</p>
+                    <p>&bull; <strong>Zero-Touch Visualizations:</strong> Dynamically detects categorical vs continuous time-series dimensions to automatically configure optimal Plotly charts.</p>
+                    <p>&bull; <strong>Flask Backend Engine:</strong> Modular REST architecture with sandboxed subprocess execution protecting database integrity.</p>
+                `,
+                footer: `
+                    <a href="https://github.com/Chinmaysl29" target="_blank" rel="noreferrer" class="btn-primary">
+                        <i data-lucide="github" style="width: 16px; height: 16px;"></i> View Repository on GitHub
+                    </a>
+                `
+            },
+            'bluestocks-screener': {
+                title: 'BLUESTOCKS Capstone — NIFTY100 Screener',
+                category: 'Quantitative Finance &amp; Analytics',
+                status: '📈 Bluestock Fintech Capstone Internship Project',
+                content: `
+                    <h4>The Problem Solved</h4>
+                    <p>Evaluating Indian equity securities requires aggregating disparate market data feeds, normalizing financial metrics across sectors, and benchmark comparison across peer groups.</p>
+                    
+                    <h4>System Scale &amp; Metrics</h4>
+                    <div class="arch-diagram-box">
+                        [92 NIFTY100 Companies] &times; [56 Sector Peer Groups] &times; [13 Years Historical Data]
+                                      &darr;
+                        [12+ Institutional Valuation, Profitability &amp; Momentum Indicators]
+                                      &darr;
+                        [Automated ReportLab PDF Factsheet &amp; Valuation Scorecard Engine]
+                    </div>
+
+                    <h4>Key Innovations &amp; Proof Points</h4>
+                    <p>&bull; <strong>Institutional Coverage:</strong> Processed 13+ years of OHLCV and fundamental metrics across 92 large-cap Indian companies.</p>
+                    <p>&bull; <strong>Peer Benchmark Intelligence:</strong> Granular grouping across 56 sector clusters to compute relative P/E, EV/EBITDA, ROE, and Debt-to-Equity z-scores.</p>
+                    <p>&bull; <strong>Automated PDF Reporting:</strong> Built programmatic report generator using ReportLab delivering publication-grade investor factsheets.</p>
+                `,
+                footer: `
+                    <a href="https://github.com/Chinmaysl29" target="_blank" rel="noreferrer" class="btn-primary">
+                        <i data-lucide="github" style="width: 16px; height: 16px;"></i> View GitHub Repository
+                    </a>
+                `
+            },
+            'q-pay-gateway': {
+                title: 'Q-Pay (Qubic Decentralized Payment Gateway)',
+                category: 'Web3 &amp; Decentralized Finance',
+                status: '🚀 Live in Production @ qubic-qpay.vercel.app',
+                content: `
+                    <h4>The Problem Solved</h4>
+                    <p>Traditional cryptocurrency payment gateways suffer from high gas fees, multi-minute settlement confirmations, and custodial intermediary risks. Merchants need frictionless QR-based checkout.</p>
+                    
+                    <h4>Decentralized Architecture</h4>
+                    <div class="arch-diagram-box">
+                        [Merchant POS / E-Commerce] &rarr; [Dynamic QR Code Generation]
+                                      &darr;
+                        [Qubic Blockchain Sub-second Protocol] &rarr; [Instant Settlement Verification]
+                                      &darr;
+                        [Real-time Webhook Dispatch &amp; Merchant Dashboard Update]
+                    </div>
+
+                    <h4>Key Innovations &amp; Proof Points</h4>
+                    <p>&bull; <strong>Live Production Adoption:</strong> Deployed live on Vercel and actively referenced and utilized by external developers in the Qubic ecosystem.</p>
+                    <p>&bull; <strong>Sub-Second Finality:</strong> Utilizes Qubic's high-speed consensus mechanism to deliver instant payment verification.</p>
+                    <p>&bull; <strong>Non-Custodial:</strong> Funds transfer directly to merchant cold/hot wallets without middleman withholding.</p>
+                `,
+                footer: `
+                    <a href="https://qubic-qpay.vercel.app" target="_blank" rel="noreferrer" class="btn-primary" style="background-color: var(--emerald-accent);">
+                        <i data-lucide="external-link" style="width: 16px; height: 16px;"></i> Open Live Q-Pay Gateway
+                    </a>
+                    <a href="https://github.com/Chinmaysl29" target="_blank" rel="noreferrer" class="btn-secondary">
+                        <i data-lucide="github" style="width: 16px; height: 16px;"></i> View GitHub
+                    </a>
+                `
+            },
+            'lstm-predictor': {
+                title: 'LSTM Stock Predictor &amp; Forecaster',
+                category: 'Deep Learning &amp; Time-Series ML',
+                status: '🧠 Neural Time-Series Prediction Model',
+                content: `
+                    <h4>The Problem Solved</h4>
+                    <p>Financial equity price series exhibit non-linear dependencies, volatility clustering, and regime shifts that standard linear autoregressive models fail to capture.</p>
+                    
+                    <h4>Neural Architecture</h4>
+                    <div class="arch-diagram-box">
+                        [Raw OHLCV Historical Feeds] &rarr; [MinMax Feature Scaling &amp; Rolling Lookback]
+                                      &darr;
+                        [Multi-Layer Stacked LSTM Network + Dropout Regularization]
+                                      &darr;
+                        [Multi-Step Horizon Trajectory Output] &rarr; [Risk / Reward Backtesting Evaluation]
+                    </div>
+
+                    <h4>Key Innovations &amp; Proof Points</h4>
+                    <p>&bull; <strong>Deep Neural Network:</strong> Implemented in TensorFlow/Keras with stacked LSTM layers and dropout regularization to minimize overfitting on market noise.</p>
+                    <p>&bull; <strong>Rigorous Backtesting:</strong> Simulates trading strategies based on neural prediction delta against benchmark buy-and-hold returns.</p>
+                `,
+                footer: `
+                    <a href="https://github.com/Chinmaysl29" target="_blank" rel="noreferrer" class="btn-primary">
+                        <i data-lucide="github" style="width: 16px; height: 16px;"></i> View GitHub Repo
+                    </a>
+                `
+            },
+            'medipilot-health': {
+                title: 'MediPilot Nexus &amp; Ojasya (Healthcare AI)',
+                category: 'Healthcare AI &amp; Clinical Triage',
+                status: '🏆 Winner @ Mumbai Hacks 2024 (HealthTech Innovation)',
+                content: `
+                    <h4>The Problem Solved</h4>
+                    <p>In emergency and rural healthcare settings, rapid symptom triage and clinical guidance can be the difference between life and death. MediPilot provides instant NLP-powered clinical assistance.</p>
+                    
+                    <h4>System Highlights</h4>
+                    <p>&bull; <strong>Award-Winning Triage Engine:</strong> Recognized at Mumbai Hacks for combining medical NLP symptom extraction with immediate severity classification.</p>
+                    <p>&bull; <strong>Clinical Decision Support:</strong> Assists healthcare workers by suggesting potential diagnostic pathways and emergency protocols based on patient vitals.</p>
+                `,
+                footer: `
+                    <a href="https://github.com/Chinmaysl29" target="_blank" rel="noreferrer" class="btn-primary">
+                        <i data-lucide="github" style="width: 16px; height: 16px;"></i> View GitHub
+                    </a>
+                `
+            },
+            'ml-vision': {
+                title: 'Customer Segmentation &amp; CNN Architectures',
+                category: 'Unsupervised ML &amp; Computer Vision',
+                status: '🔬 Shipped Repositories &amp; ML Benchmarks',
+                content: `
+                    <h4>Algorithms &amp; Implementations</h4>
+                    <p>&bull; <strong>Unsupervised Customer Segmentation:</strong> K-Means, Agglomerative Clustering, and PCA dimensionality reduction benchmarked across multi-dimensional customer behavioral datasets.</p>
+                    <p>&bull; <strong>Convolutional Neural Networks:</strong> Custom CNN architectures for image classification, feature extraction, and convolutional filter map visualizations.</p>
+                `,
+                footer: `
+                    <a href="https://github.com/Chinmaysl29" target="_blank" rel="noreferrer" class="btn-primary">
+                        <i data-lucide="github" style="width: 16px; height: 16px;"></i> View GitHub
+                    </a>
+                `
+            }
+        };
+
+        function openProjectModal(projectId) {
+            const data = projectDetails[projectId];
+            if (!data) return;
+
+            document.getElementById('modal-title').innerHTML = data.title;
+            document.getElementById('modal-category').innerHTML = data.category;
+            document.getElementById('modal-status').innerHTML = data.status;
+            document.getElementById('modal-content').innerHTML = data.content;
+            document.getElementById('modal-footer-actions').innerHTML = data.footer;
+
+            document.getElementById('project-modal').classList.add('active');
+            lucide.createIcons();
+        }
+
+        function closeProjectModal() {
+            document.getElementById('project-modal').classList.remove('active');
+        }
+
+        function handleModalOverlayClick(e) {
+            if (e.target.id === 'project-modal') {
+                closeProjectModal();
+            }
+        }
+
+        // Copy Elevator Pitch
+        function copyElevatorPitch() {
+            const pitch = `I'm a full-stack AI + Fintech engineer who builds autonomous, data-driven systems at the intersection of machine learning, quantitative finance, and blockchain.
+
+Key Shipments:
+1. LLM-Agentic-Data-Analytics: Converts natural conversation -> SQL/Pandas -> dynamic dashboards (Claude API, Flask).
+2. BLUESTOCKS Capstone: Institutional NIFTY100 financial screener across 92 companies & 13 years of market data.
+3. Q-Pay: Live decentralized payment gateway on Qubic with real user adoption (qubic-qpay.vercel.app).
+
+GitHub: https://github.com/Chinmaysl29 | Email: chinmaysl007@gmail.com`;
+
+            copyText(pitch, '30-Second Elevator Pitch copied to clipboard!');
+        }
+
+        // Generic Copy Text Utility
+        function copyText(text, successMsg) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast(successMsg);
+            }).catch(err => {
+                showToast('Copied to clipboard!');
+            });
+        }
+
+        // Toast Display
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').innerText = msg;
+            toast.classList.add('active');
+            setTimeout(() => {
+                toast.classList.remove('active');
+            }, 3500);
+        }
+
+        // Form Submit Handler
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('form-name').value;
+            showToast(`Thank you ${name}! Your message has been prepared.`);
+            document.getElementById('contact-form').reset();
+        }
+    </script>
+</body>
+</html>
